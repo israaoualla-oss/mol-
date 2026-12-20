@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Molière | Voyage au cœur du théâtre</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div id="scene"></div>
+
+    <div class="overlay">
+
+        <header>
+            <div class="logo">MOLIÈRE</div>
+            <div class="subtitle">LE GRAND THÉÂTRE FRANÇAIS</div>
+        </header>
+
+        <!-- PAGE D'ACCUEIL -->
+        <main id="welcome">
+            <p class="small-title">UNE IMMERSION DANS LE XVIIe SIÈCLE</p>
+
+            <h1>Bienvenue au<br>
+                <span>Théâtre de Molière</span>
+            </h1>
+
+            <p class="description">
+                Découvrez la vie, les œuvres et l'héritage
+                de l'un des plus grands dramaturges français.
+            </p>
+
+            <button id="enterBtn">ENTRER DANS LE THÉÂTRE</button>
+        </main>
+
+
+        <!-- CHAPITRE 01 : BIOGRAPHIE -->
+        <section id="chapterScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 01 — BIOGRAPHIE</p>
+
+            <h2>Qui était Molière ?</h2>
+
+            <div class="chapter-content">
+
+                <div class="portrait">
+                    <img src="./moliere.png.png" alt="Portrait de Molière">
+                </div>
+
+                <div class="biography">
+
+                    <h3>Jean-Baptiste Poquelin</h3>
+
+                    <p>
+                        Molière, de son vrai nom Jean-Baptiste Poquelin,
+                        est né à Paris en 1622.
+                    </p>
+
+                    <p>
+                        Il était dramaturge, comédien et directeur
+                        de troupe. Il est devenu célèbre grâce à ses
+
+
+                        
+                        comédies et à sa manière de critiquer les
+                        défauts de la société.
+                    </p>
+
+                    <p>
+                        Il est considéré comme l'une des grandes
+                        figures du théâtre français.
+                    </p>
+
+                    <button id="nextBtn">DÉCOUVRIR SON ÉPOQUE</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHAPITRE 02 : SON EPOQUE -->
+        <section id="eraScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 02 — CONTEXTE HISTORIQUE</p>
+
+            <h2>La France au XVIIe siècle</h2>
+
+            <p class="era-intro">
+                Molière a vécu à une époque de grands changements
+                culturels et artistiques.
+            </p>
+
+            <div class="era-grid">
+
+                <div class="era-card">
+                    <span>01</span>
+                    <h3>Le règne de Louis XIV</h3>
+                    <p>
+                        Louis XIV était le roi de France pendant une
+                        grande partie de la carrière de Molière.
+                        Il soutenait les arts et le spectacle.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>02</span>
+                    <h3>Le théâtre classique</h3>
+                    <p>
+                        Le XVIIe siècle est marqué par le développement
+                        du théâtre classique français et de ses règles.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>03</span>
+                    <h3>La société</h3>
+                    <p>
+                        La société était organisée en différentes
+                        catégories sociales. Molière observait les
+                        comportements humains et les critiquait
+                        dans ses comédies.
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="eraNextBtn">DÉCOUVRIR SON PARCOURS</button>
+        </section>
+
+        <!-- CHAPITRE 03 : SA VIE ET SON PARCOURS -->
+        <section id="lifeScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 03 — SA VIE ET SON PARCOURS</p>
+
+            <h2>Un homme passionné par le théâtre</h2>
+
+            <p class="era-intro">
+                La vie de Molière est une histoire de passion,
+                de courage, de travail et de réussite.
+            </p>
+
+            <div class="era-grid">
+
+                <div class="era-card">
+                    <span>1622</span>
+                    <h3>Sa naissance</h3>
+                    <p>
+                        Jean-Baptiste Poquelin naît le 15 janvier
+                        1622 à Paris. Son père est tapissier du roi.
+                        Il grandit dans une famille bourgeoise.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1643</span>
+                    <h3>Le choix du théâtre</h3>
+                    <p>
+                        Il décide de consacrer sa vie au théâtre.
+                        Avec Madeleine Béjart et d'autres comédiens,
+                        il fonde la troupe de L'Illustre Théâtre.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1645–1658</span>
+                    <h3>Les années de voyage</h3>
+                    <p>
+                        Sa troupe quitte Paris et voyage dans
+                        plusieurs régions de France. Molière
+                        développe son expérience comme acteur
+                        et auteur.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1658</span>
+                    <h3>Le retour à Paris</h3>
+                    <p>
+                        Molière et sa troupe jouent devant
+                        Louis XIV. Cette représentation marque
+                        une étape importante dans leur carrière.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1665</span>
+                    <h3>La protection royale</h3>
+                    <p>
+                        Sa troupe reçoit le titre de Troupe du Roi.
+                        Molière bénéficie du soutien royal et
+                        poursuit son travail théâtral.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1673</span>
+                    <h3>Les dernières années</h3>
+                    <p>
+                        Molière continue à écrire et à jouer
+                        malgré des problèmes de santé.
+                        Il reste passionné par son métier
+                        jusqu'à la fin de sa vie.
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="lifeNextBtn">
+                DÉCOUVRIR LES ŒUVRES
+            </button>
+
+        </section>
+
+        <!-- CHAPITRE 03 : LES ŒUVRES -->
+        <section id="worksScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 03</p>
+
+            <h2>Les grandes œuvres</h2>
+
+            <p class="works-intro">
+                Découvrez les pièces les plus célèbres de Molière.
+            </p>
+
+            <div class="works-grid">
+
+                <div class="work-card" data-work="avare">
+                    <div class="work-number">01</div>
+                    <h3>L'Avare</h3>
+                    <p>1668</p>
+                    <button>EXPLORER</button>
+                </div>
+
+                <div class="work-card" data-work="tartuffe">
+                    <div class="work-number">02</div>
+                    <h3>Tartuffe</h3>
+                    <p>1664 — première version</p>
+                    <button>EXPLORER</button>
+                </div>
+
+                <div class="work-card" data-work="malade">
+                    <div class="work-number">03</div>
+                    <h3>Le Malade imaginaire</h3>
+                    <p>1673</p>
+                    <button>EXPLORER</button>
+                </div>
+
+            </div>
+
+            <div id="workDetails" class="hidden">
+
+                <h3 id="workTitle"></h3>
+
+                <p id="workDescription"></p>
+
+                <button id="closeWork">FERMER</button>
+
+            </div>
+            <button id="worksNextBtn">
+                DÉCOUVRIR LES PERSONNAGES
+            </button>
+        </section>
+
+
+
+        <!-- CHAPITRE 04 : LES PERSONNAGES -->
+
+        <section id="charactersScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 04</p>
+
+            <h2>Les personnages célèbres</h2>
+
+            <p class="works-intro">
+                Molière a créé des personnages inoubliables qui représentent
+                les défauts et les comportements de la société.
+            </p>
+
+            <div class="era-grid">
+
+                <div class="era-card">
+                    <span>01</span>
+                    <h3>Harpagon</h3>
+                    <p>
+                        Personnage principal de L'Avare.
+                        Il est extrêmement avare et aime son argent
+                        plus que tout.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>02</span>
+                    <h3>Tartuffe</h3>
+                    <p>
+                        Personnage hypocrite qui prétend être
+                        religieux pour manipuler les autres.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>03</span>
+                    <h3>Argan</h3>
+                    <p>
+                        Personnage du Malade imaginaire.
+                        Il est obsédé par sa santé et croit
+                        constamment être malade.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>04</span>
+                    <h3>Alceste</h3>
+                    <p>
+                        Personnage du Misanthrope.
+                        Il déteste l'hypocrisie et préfère
+                        la vérité et la sincérité.
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="charactersNextBtn">
+                DÉCOUVRIR LE STYLE DE MOLIÈRE
+            </button>
+
+        </section>
+
+        <!-- CHAPITRE 05 : LE STYLE LITTERAIRE -->
+
+        <section id="styleScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 05</p>
+
+            <h2>Le style littéraire de Molière</h2>
+
+            <p class="works-intro">
+                Molière utilise le rire pour critiquer les défauts
+                de la société et faire réfléchir le public.
+            </p>
+
+            <div class="era-grid">
+
+                <div class="era-card">
+                    <span>01</span>
+                    <h3>La comédie</h3>
+                    <p>
+                        Molière écrit principalement des comédies
+                        pour divertir le public tout en transmettant
+                        des messages importants.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>02</span>
+                    <h3>La satire sociale</h3>
+                    <p>
+                        Il critique l'avarice, l'hypocrisie,
+                        l'ignorance et les abus de pouvoir.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>03</span>
+                    <h3>Le comique</h3>
+                    <p>
+                        Il utilise les gestes, les situations,
+                        les mots et les caractères pour faire rire.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>04</span>
+                    <h3>Des personnages réalistes</h3>
+                    <p>
+                        Ses personnages ressemblent aux personnes
+                        de la vie quotidienne avec leurs qualités
+                        et leurs défauts.
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="styleNextBtn">
+                DÉCOUVRIR SES DERNIÈRES ANNÉES
+            </button>
+
+        </section>
+
+        <!-- CHAPITRE 06 : LES DERNIERES ANNEES -->
+
+        <section id="lastYearsScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 06</p>
+
+            <h2>Les dernières années de Molière</h2>
+
+            <p class="works-intro">
+                Malgré les difficultés et les critiques,
+                Molière continue à consacrer sa vie au théâtre.
+            </p>
+
+            <div class="era-grid">
+
+                <div class="era-card">
+                    <span>1664</span>
+                    <h3>Les controverses autour de Tartuffe</h3>
+                    <p>
+                        La pièce provoque de fortes réactions.
+                        Certaines personnes critiquent Molière
+                        à cause de sa représentation de l'hypocrisie.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1666</span>
+                    <h3>Le Misanthrope</h3>
+                    <p>
+                        Molière présente une comédie qui explore
+                        l'hypocrisie, la sincérité et les relations
+                        humaines.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>1673</span>
+                    <h3>Sa dernière pièce</h3>
+                    <p>
+                        Il écrit et joue dans Le Malade imaginaire,
+                        une comédie qui critique les excès de la
+                        médecine de son époque.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>17 février 1673</span>
+                    <h3>Sa mort</h3>
+                    <p>
+                        Molière meurt à Paris à l'âge de 51 ans,
+                        après une représentation du Malade imaginaire.
+                        Il laisse une œuvre majeure dans l'histoire
+                        du théâtre français.
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="lastYearsNextBtn">
+
+                DÉCOUVRIR SON HÉRITAGE
+            </button>
+
+        </section>
+
+        <!-- CHAPITRE 07 : L'HERITAGE -->
+
+        <section id="heritageScreen" class="hidden">
+
+            <p class="small-title">CHAPITRE 07</p>
+
+            <h2>L'héritage de Molière</h2>
+
+            <p class="works-intro">
+                Molière reste aujourd'hui l'un des auteurs les plus
+                importants de la littérature et du théâtre français.
+            </p>
+
+            <div class="era-grid">
+
+                <div class="era-card">
+                    <span>01</span>
+                    <h3>Le père de la comédie française</h3>
+                    <p>
+                        Molière a profondément marqué la comédie
+                        française grâce à son imagination et à son
+                        talent pour observer la société.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>02</span>
+                    <h3>Une influence mondiale</h3>
+                    <p>
+                        Ses pièces sont traduites et jouées dans
+                        plusieurs pays. Elles continuent à intéresser
+                        les spectateurs du monde entier.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>03</span>
+                    <h3>Un regard sur la société</h3>
+                    <p>
+                        Ses œuvres parlent de défauts humains
+                        toujours actuels : l'hypocrisie, l'avarice,
+                        l'orgueil et la vanité.
+                    </p>
+                </div>
+
+                <div class="era-card">
+                    <span>04</span>
+                    <h3>La Comédie-Française</h3>
+                    <p>
+                        Fondée en 1680, cette institution est
+                        étroitement liée à l'héritage de Molière.
+                        Elle contribue à préserver le théâtre
+                        classique français.
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="heritageNextBtn">
+                TESTER MES CONNAISSANCES
+            </button>
+
+        </section>
+
+        <!-- CHAPITRE 04 : QUIZ -->
+        <section id="quizScreen" class="hidden">
+
+            <p class="small-title">
+                CHAPITRE 04 — TESTEZ VOS CONNAISSANCES
+            </p>
+
+            <h2>Le Grand Quiz</h2>
+
+            <div class="quiz-box">
+
+                <p id="questionNumber">Question 1 / 10</p>
+                <h3 id="questionTextP"></h3>
+
+                <div id="answers"></div>
+
+                <p id="quizFeedback"></p>
+
+                <button id="nextQuestionBtn" class="hidden">
+                    QUESTION SUIVANTE
+                </button>
+
+                <div id="quizResult" class="hidden">
+                    <h3>Quiz terminé !</h3>
+                    <p id="scoreText"></p>
+                    <p>
+
+                        Merci d'avoir participé à cette découvertegit --version
+                        de la vie et des œuvres de Molière.
+                    </p>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE CONCLUSION -->
+        <section id="conclusionScreen" class="hidden">
+
+            <p class="small-title">CONCLUSION</p>
+
+            <h2>Un héritage éternel</h2>
+
+            <p>
+                Molière est l'une des figures les plus importantes
+                du théâtre français.
+            </p>
+
+            <p>
+                À travers ses œuvres, il critique les défauts
+                de la société comme l'avarice et l'hypocrisie.
+            </p>
+
+            <p>
+                Même après plusieurs siècles, ses pièces
+                restent célèbres dans le monde entier.
+            </p>
+
+            <button id="continueToThanksBtn">CONTINUER</button>
+
+        </section>
+        <!-- PAGE FINALE : REMERCIEMENTS -->
+        <section id="finalScreen" class="hidden">
+
+            <p class="small-title">FIN DE LA VISITE</p>
+
+            <h2>MERCI POUR VOTRE ATTENTION</h2>
+
+            <p class="final-description">
+                Nous espérons que ce voyage au cœur
+                de la vie et des œuvres de Molière
+                vous a plu.
+            </p>
+
+            <p class="final-quote">
+                Merci d'avoir découvert avec nous
+                l'univers du théâtre classique français.
+            </p>
+
+            <button id="restartJourneyBtn">
+                RECOMMENCER LE VOYAGE
+            </button>
+
+        </section>
+
+        <footer>
+            UNE HISTOIRE • UN HOMME • UN HÉRITAGE
+        </footer>
+
+
+
+    </div>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+
+</html>
