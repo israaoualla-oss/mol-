@@ -7,777 +7,554 @@
 
 body {
     background: #080506;
-    color: #fff;
+    color: #f5e4bd;
     font-family: Georgia, serif;
-    overflow-x: hidden;
-    overflow-y: auto;
-
+    overflow: hidden;
 }
 
-#scene {
+/* =========================
+   PAGE 1 : ACCUEIL
+========================= */
+
+#homeScreen {
     position: fixed;
     inset: 0;
-    z-index: 0;
+
+    background-image: url("./accueil-moliere.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
-#scene canvas {
-    display: block;
-}
-
-.overlay {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100vh;
-    pointer-events: none;
-}
-
-header {
+#enterButton {
     position: absolute;
-    top: 35px;
-    left: 6%;
-}
 
-.logo {
-    font-size: 27px;
-    letter-spacing: 7px;
-    color: #e5c17b;
-    font-weight: bold;
-}
+    width: 27%;
+    height: 12%;
 
-.subtitle {
-    font-size: 9px;
-    letter-spacing: 4px;
-    margin-top: 8px;
-    color: #c5a76a;
-}
+    left: 50%;
+    bottom: 3%;
 
-main {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 8%;
-    max-width: 600px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
+    transform: translateX(-50%);
 
-.small-title {
-    color: #d5b36d;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
+    background: transparent;
+    border: none;
 
-h1 {
-    font-size: clamp(38px, 6vw, 76px);
-    line-height: 1.15;
-    font-weight: normal;
-}
-
-h1 span {
-    color: #d8b56c;
-    font-style: italic;
-}
-
-.description {
-    color: #d1c8c0;
-    line-height: 1.8;
-    margin-top: 25px;
-    max-width: 440px;
-    font-size: 15px;
-}
-
-button {
-    pointer-events: auto;
-    margin-top: 35px;
-    padding: 17px 30px;
-    background: #9b7135;
-    color: white;
-    border: 1px solid #d5b36d;
-    font-size: 11px;
-    letter-spacing: 3px;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-button:hover {
-    background: #d0a75c;
-    color: #160d08;
-    transform: translateY(-3px);
-}
+/* =========================
+   PAGE 2 : LE PLAN
+========================= */
 
-#chapterScreen {
+#planScreen {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
-    margin: 0;
-    box-sizing: border-box;
+
     overflow-y: auto;
-    z-index: 10;
-}
 
-#chapterScreen h2 {
-    color: #e4c17b;
-    font-size: clamp(30px, 5vw, 55px);
-    margin-bottom: 20px;
-}
+    background:
+        linear-gradient(
+            rgba(12, 3, 5, 0.92),
+            rgba(12, 3, 5, 0.97)
+        ),
+        url("./accueil-moliere.webp") center/cover;
 
-#chapterScreen p:not(.small-title) {
-    line-height: 1.9;
-    color: #ddd;
+    padding: 45px 6%;
+    text-align: center;
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
-footer {
-    position: absolute;
-    bottom: 30px;
-    left: 6%;
-    color: #a99a83;
-    font-size: 9px;
-    letter-spacing: 4px;
+.plan-content {
+    max-width: 1150px;
+    margin: auto;
 }
 
-@media (max-width: 600px) {
-    main, #chapterScreen {
-        left: 7%;
-        right: 7%;
-    }
-
-    h1 {
-        font-size: 42px;
-    }
-
-    .description {
-        font-size: 13px;
-    }
-}
-
-/* ============================
-   CHAPTER 03 - WORKS
-============================ */
-
-#worksScreen {
-    position: absolute;
-    inset: 0;
-    padding: 100px 7% 50px;
-    overflow-y: auto;
-    background: rgba(8, 5, 6, 0.92);
-    pointer-events: auto;
-}
-
-#worksScreen h2 {
-    color: #e4c17b;
-    font-size: clamp(35px, 5vw, 55px);
+.plan-subtitle {
+    color: #c99b50;
+    font-size: 13px;
+    letter-spacing: 5px;
     margin-bottom: 15px;
 }
 
-.works-intro {
-    color: #ccc;
-    margin-bottom: 35px;
+.plan-content h1 {
+    color: #e8c47b;
+    font-size: clamp(35px, 5vw, 65px);
+    text-shadow: 0 0 20px #8b541e;
+    margin-bottom: 15px;
 }
 
-.works-grid {
+.gold-line {
+    width: 150px;
+    height: 2px;
+    background: #c99b50;
+    margin: 0 auto 20px;
+}
+
+.plan-description {
+    color: #e0d1bd;
+    font-size: 17px;
+    margin-bottom: 38px;
+    line-height: 1.7;
+}
+
+/* CHAPTERS */
+
+.plan-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
 
-.work-card {
-    position: relative;
-    padding: 30px 22px;
-    min-height: 230px;
+.chapter-card {
+    min-height: 220px;
+    padding: 25px 20px;
+
     background: linear-gradient(
         145deg,
-        #321116,
-        #10090a
+        #421015,
+        #19080a
     );
-    border: 1px solid #99713d;
-    transition: 0.4s;
+
+    border: 1px solid #b58a45;
+    outline: 1px solid rgba(181, 138, 69, 0.3);
+    outline-offset: -7px;
+
+    color: #f5e4bd;
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+    transition: 0.35s ease;
 }
 
-.work-card:hover {
-    transform: translateY(-10px);
-    border-color: #f0ca7a;
-    box-shadow: 0 10px 35px #b58b4540;
+.chapter-card:hover {
+    transform: translateY(-8px);
+
+    background: linear-gradient(
+        145deg,
+        #671b20,
+        #2b090d
+    );
+
+    border-color: #f0cc7e;
+
+    box-shadow:
+        0 10px 30px rgba(190, 130, 45, 0.25);
 }
 
-.work-number {
-    color: #c49a50;
-    font-size: 13px;
-    letter-spacing: 3px;
-}
-
-.work-card h3 {
-    margin-top: 35px;
-    color: #e7c783;
-    font-size: 24px;
-}
-
-.work-card p {
-    color: #aaa;
-    margin-top: 12px;
-}
-
-.work-card button {
-    margin-top: 20px;
-    padding: 12px 18px;
-}
-
-#workDetails {
-    margin-top: 30px;
-    padding: 25px;
-    background: #21110e;
-    border-left: 3px solid #c49a50;
-}
-
-#workDetails h3 {
-    color: #e4c17b;
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-#workDetails p {
-    color: #ddd;
-    line-height: 1.8;
-}
-
-@media(max-width: 750px) {
-    .works-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* CHAPTER 02 */
-
-#eraScreen {
-    position: absolute;
-    inset: 0;
-    padding: 100px 7% 50px;
-    overflow-y: auto;
-    background: rgba(8, 5, 6, 0.95);
-    pointer-events: auto;
-}
-
-#eraScreen h2 {
-    color: #e4c17b;
-    font-size: clamp(35px, 5vw, 55px);
-    margin-bottom: 20px;
-}
-
-.era-intro {
-    color: #ccc;
-    line-height: 1.8;
-    margin-bottom: 35px;
-}
-
-.era-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.era-card {
-    padding: 28px;
-    min-height: 230px;
-    background: linear-gradient(145deg, #321116, #10090a);
-    border: 1px solid #99713d;
-}
-
-.era-card span {
-    color: #c49a50;
-    letter-spacing: 3px;
-}
-
-.era-card h3 {
-    color: #e7c783;
-    margin: 25px 0 15px;
-}
-
-.era-card p {
-    color: #ddd;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-@media(max-width: 750px) {
-    .era-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ============================
-   CHAPTER 04 — QUIZ DESIGN
-============================ */
-
-#quizScreen {
-    position: absolute;
-    inset: 0;
-    padding: 100px 7% 50px;
-    overflow-y: auto;
-    background: rgba(8, 5, 6, 0.96);
-    z-index: 10;
-}
-
-#quizScreen h2 {
-    color: #e4c17b;
-    font-size: clamp(35px, 5vw, 55px);
-    margin-bottom: 20px;
-}
-
-#questionNumber {
-    color: #c49a50;
-    margin: 20px 0;
-    letter-spacing: 2px;
-}
-
-.quiz-box {
-    max-width: 750px;
-    margin: 30px auto;
-    padding: 35px;
-    background: linear-gradient(145deg, #321116, #10090a);
-    border: 1px solid #99713d;
-    box-shadow: 0 0 35px rgba(196, 154, 80, 0.12);
-}
-
-.quiz-box h3 {
-    color: #e7c783;
-    font-size: 23px;
-    margin-bottom: 25px;
-}
-
-.answer-btn {
+.chapter-number {
     display: block;
-    width: 100%;
-    margin: 12px 0;
-    padding: 16px;
-    text-align: left;
-    background: #21110e;
-    border: 1px solid #99713d;
-    color: white;
+    color: #d5a953;
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.chapter-card h2 {
+    color: #f0d18f;
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.chapter-card p {
+    color: #d6c5ae;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.discover {
+    display: inline-block;
+    color: #d8ae64;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+/* BACK BUTTON */
+
+#backHomeBtn {
+    margin: 35px 0;
+
+    padding: 14px 28px;
+
+    background: transparent;
+    color: #e8c47b;
+
+    border: 1px solid #b58a45;
+
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+
     cursor: pointer;
     transition: 0.3s;
 }
 
-.answer-btn:hover {
-    background: #68401e;
-    transform: translateX(5px);
+#backHomeBtn:hover {
+    background: #7a2024;
 }
 
-.answer-btn:disabled {
-    cursor: default;
-    opacity: 0.8;
-}
+/* RESPONSIVE */
 
-#quizFeedback {
-    margin-top: 20px;
-    line-height: 1.7;
-    color: #e7c783;
-}
-
-#quizResult {
-    margin-top: 25px;
-    color: #e7c783;
-}
-
-@media(max-width: 700px) {
-    #quizScreen {
-        padding: 100px 6% 35px;
-    }
-
-    .quiz-box {
-        padding: 20px;
+@media (max-width: 800px) {
+    .plan-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-.portrait {
-    width: 280px;
-    height: 360px;
-    overflow: hidden;
-    border: 3px solid #c49a50;
-    box-shadow: 0 0 25px rgba(196, 154, 80, 0.3);
-}
-
-.portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* ============================
-   BIOGRAPHIE - FINAL LAYOUT
-============================ */
-
-#chapterScreen {
-    position: absolute;
-    top: 145px;
-    left: 6%;
-    transform: none;
-    width: 88%;
-    max-width: 1100px;
-    max-height: calc(100vh - 170px);
-    overflow-y: auto;
-    pointer-events: auto;
-}
-
-#chapterScreen h2 {
-    margin-bottom: 25px;
-}
-
-.chapter-content {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-
-.portrait {
-    width: 280px;
-    height: 360px;
-    flex-shrink: 0;
-    border: 3px solid #c49a50;
-    overflow: hidden;
-}
-
-.portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.biography {
-    max-width: 600px;
-}
-
-.biography h3 {
-    color: #e7c783;
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-.biography p {
-    color: #ddd;
-    line-height: 1.8;
-    margin-bottom: 12px;
-}
-
-@media(max-width: 750px) {
-    #chapterScreen {
-        top: 130px;
-        width: 88%;
-    }
-
-    .chapter-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .portrait {
-        width: 220px;
-        height: 280px;
-    }
-}
-
-/* FINAL SCREEN — CONCLUSION */
-
-#finalScreen {
-    position: absolute;
-    inset: 0;
-    padding: 150px 8% 80px;
-    overflow-y: auto;
-    background: rgba(8, 5, 6, 0.94);
-    pointer-events: auto;
-    z-index: 10;
-}
-
-#finalScreen h2 {
-    color: #e4c17b;
-    font-size: clamp(35px, 5vw, 60px);
-    margin-bottom: 25px;
-}
-
-#finalScreen p {
-    color: #ddd;
-    font-size: 17px;
-    line-height: 1.9;
-    max-width: 850px;
-    margin-bottom: 18px;
-}
-
-#finalScreen h3 {
-    color: #e7c783;
-    font-size: 25px;
-    margin: 25px 0;
-}
-
-#finalScoreText {
-    color: #e4c17b !important;
-    font-weight: bold;
-    font-size: 20px !important;
-}
-
-#finalScreen button {
-    margin-top: 20px;
-}
-
-@media(max-width: 700px) {
-    #finalScreen {
-        padding: 130px 7% 60px;
-    }
-}
-/* CONCLUSION PAGE */
-
-#conclusionScreen {
-    position: absolute;
-    inset: 0;
-    padding: 150px 8% 80px;
-    overflow-y: auto;
-    background: rgba(8, 5, 6, 0.94);
-    z-index: 10;
-    text-align: center;
-}
-
-#conclusionScreen h2 {
-    color: #d4ad65;
-    font-size: 42px;
-    margin-bottom: 35px;
-}
-
-#conclusionScreen p {
-    max-width: 750px;
-    margin: 0 auto 25px;
-    font-size: 19px;
-    line-height: 1.9;
-    color: #eee;
-}
-
-#conclusionScreen .small-title {
-    color: #d4ad65;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-}
-
-#conclusionScreen button {
-    margin-top: 30px;
-}
-
-/* ============================
-   TEXT ORGANIZATION
-============================ */
-
-
-
-section {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 35px 20px;
-    text-align: center;
-}
-
-section h2 {
-    font-size: clamp(28px, 4vw, 42px);
-    line-height: 1.3;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
-}
-
-section h3 {
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-section p {
-    font-size: 16px;
-    line-height: 1.9;
-    margin-bottom: 18px;
-    max-width: 750px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.era-grid,
-.works-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    width: 100%;
-    margin: 30px auto;
-}
-
-.era-card,
-.work-card {
-    padding: 28px;
-    text-align: center;
-    min-width: 0;
-}
-
-.era-card p,
-.work-card p {
-    line-height: 1.9;
-    overflow-wrap: break-word;
-}
-
-.chapter-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.biography {
-    flex: 1;
-    min-width: 260px;
-    text-align: left;
-}
-
-.biography p {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-/* SMALL SCREENS */
-
-@media (max-width: 700px) {
-
-    .era-grid,
-    .works-grid {
+@media (max-width: 520px) {
+    .plan-grid {
         grid-template-columns: 1fr;
     }
 
-    .chapter-content {
+    #planScreen {
+        padding: 35px 5%;
+    }
+}
+
+/* =========================
+   PAGE 3 : CHAPTER CONTENT
+========================= */
+
+#chapterScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    padding: 55px 8%;
+    background:
+        linear-gradient(rgba(10, 3, 5, 0.94), rgba(10, 3, 5, 0.97)),
+        url("./accueil-moliere.webp") center/cover fixed;
+    color: #f3e5c9;
+}
+
+.chapter-content {
+    max-width: 950px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+.chapter-small-title {
+    color: #c99b50;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#chapterNumber {
+    display: block;
+    color: #c99b50;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#chapterTitle {
+    color: #e8c47b;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.25;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+#chapterText {
+    margin-top: 35px;
+}
+
+#chapterText h2 {
+    color: #e5bd75;
+    font-size: 24px;
+    margin: 30px 0 12px;
+}
+
+#chapterText p {
+    color: #e0d5c5;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+#chapterText strong {
+    color: #e9c77f;
+}
+
+#chapterText ul {
+    margin: 10px 0 25px 25px;
+    color: #e0d5c5;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.chapter-navigation {
+    text-align: center;
+    margin-top: 45px;
+}
+
+#backPlanBtn {
+    padding: 14px 28px;
+    background: transparent;
+    border: 1px solid #b58a45;
+    color: #e8c47b;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#backPlanBtn:hover {
+    background: #7a2024;
+}
+
+@media (max-width: 600px) {
+    #chapterScreen {
+        padding: 35px 6%;
+    }
+
+    #chapterText p {
+        font-size: 15px;
+    }
+}
+
+/* CHAPTER DETAILS PAGE */
+
+#chapterScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    padding: 55px 8%;
+    background:
+        linear-gradient(rgba(10,3,5,.95), rgba(10,3,5,.97)),
+        url("./accueil-moliere.webp") center/cover fixed;
+    color: #f3e5c9;
+}
+
+.chapter-content {
+    max-width: 950px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+.chapter-small-title {
+    color: #c99b50;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#chapterNumber {
+    display: block;
+    color: #c99b50;
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+#chapterTitle {
+    color: #e8c47b;
+    font-size: clamp(30px, 5vw, 52px);
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+#chapterText {
+    margin-top: 35px;
+}
+
+#chapterText h2 {
+    color: #e5bd75;
+    font-size: 24px;
+    margin: 30px 0 12px;
+}
+
+#chapterText p {
+    color: #e0d5c5;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+#chapterText strong {
+    color: #e9c77f;
+}
+
+#chapterText ul {
+    margin: 10px 0 25px 25px;
+    color: #e0d5c5;
+    line-height: 2;
+    font-size: 16px;
+}
+
+#backPlanBtn {
+    display: block;
+    margin: 45px auto;
+    padding: 14px 28px;
+    background: transparent;
+    border: 1px solid #b58a45;
+    color: #e8c47b;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#backPlanBtn:hover {
+    background: #7a2024;
+}
+
+@media(max-width:600px) {
+    #chapterScreen {
+        padding: 35px 6%;
+    }
+
+    #chapterText p {
+        font-size: 15px;
+    }
+}
+
+/* CHAPTER NAVIGATION */
+
+.chapter-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 50px 0;
+}
+
+.chapter-navigation button {
+    padding: 14px 20px;
+    background: linear-gradient(145deg, #421015, #19080a);
+    border: 1px solid #b58a45;
+    color: #e8c47b;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chapter-navigation button:hover {
+    background: #792027;
+    transform: translateY(-3px);
+}
+
+.chapter-navigation button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media(max-width:600px) {
+    .chapter-navigation {
         flex-direction: column;
     }
 
-    .biography {
-        text-align: center;
-    }
-
-    .biography p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    section {
-        padding: 25px 12px;
+    .chapter-navigation button {
+        width: 100%;
     }
 }
 
+/* QUIZ, CONCLUSION AND THANKS */
 
-/* ============================
-   ALL CHAPTERS - FULL SCREEN
-============================ */
-
-#chapterScreen,
-#eraScreen,
-#lifeScreen,
-#worksScreen,
-#charactersScreen,
-#styleScreen,
-#lastYearsScreen,
-#heritageScreen,
 #quizScreen,
-#conclusionScreen {
+#conclusionScreen,
+#thanksScreen {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100vh;
-    max-width: none;
-    margin: 0;
-    padding: 120px 7% 60px;
+    z-index: 30;
     overflow-y: auto;
-    background: rgba(8, 5, 6, 0.96);
-    pointer-events: auto;
-    z-index: 10;
+    padding: 55px 7%;
+    background:
+        linear-gradient(rgba(10,3,5,.94), rgba(10,3,5,.97)),
+        url("./accueil-moliere.webp") center/cover;
     text-align: center;
+    color: #f3e5c9;
 }
 
-/* BIOGRAPHY */
+.ending-content {
+    max-width: 850px;
+    margin: 35px auto;
+}
 
-#chapterScreen {
+.ending-content h1 {
+    color: #e8c47b;
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 20px 0;
+}
+
+.ending-content h2 {
+    color: #e5bd75;
+    margin: 25px 0;
+}
+
+.ending-content p {
+    color: #e0d5c5;
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+#quizContainer {
     text-align: left;
+    margin: 35px auto;
 }
 
-/* FINAL THANK YOU SCREEN */
-
-#finalScreen {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 85%;
-    max-width: 750px;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 45px 30px;
-    background: rgba(25, 5, 10, 0.94);
-    border: 2px solid #c49a50;
-    border-radius: 15px;
-    z-index: 20;
-    text-align: center;
+.quiz-question {
+    border: 1px solid #8c693c;
+    background: rgba(50,10,15,.75);
+    padding: 22px;
+    margin-bottom: 20px;
 }
 
-@media (max-width: 700px) {
-    #chapterScreen,
-    #eraScreen,
-    #lifeScreen,
-    #worksScreen,
-    #charactersScreen,
-    #styleScreen,
-    #lastYearsScreen,
-    #heritageScreen,
-    #quizScreen,
-    #conclusionScreen {
-        padding: 100px 5% 40px;
-    }
-}
-/* Hide the white scrollbars */
-html {
-    scrollbar-width: none;
+.quiz-question h3 {
+    color: #e8c47b;
+    margin-bottom: 15px;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
+.quiz-question label {
+    display: block;
+    padding: 9px;
+    color: #eee0c9;
+    cursor: pointer;
 }
 
-body {
-    background: #080506;
-    color: #fff;
-    font-family: Georgia, serif;
-    overflow: hidden;
-}
-#chapterScreen,
-#eraScreen,
-#lifeScreen,
-#worksScreen,
-#charactersScreen,
-#styleScreen,
-#lastYearsScreen,
-#heritageScreen,
-#quizScreen,
-#conclusionScreen {
-    scrollbar-width: none;
+#quizScreen button,
+#conclusionScreen button,
+#thanksScreen button {
+    padding: 15px 27px;
+    margin: 25px 8px;
+    background: linear-gradient(145deg,#671b20,#19080a);
+    border: 1px solid #c99b50;
+    color: #e8c47b;
+    font-family: Georgia,serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
 }
 
-#chapterScreen::-webkit-scrollbar,
-#eraScreen::-webkit-scrollbar,
-#lifeScreen::-webkit-scrollbar,
-#worksScreen::-webkit-scrollbar,
-#charactersScreen::-webkit-scrollbar,
-#styleScreen::-webkit-scrollbar,
-#lastYearsScreen::-webkit-scrollbar,
-#heritageScreen::-webkit-scrollbar,
-#quizScreen::-webkit-scrollbar,
-#conclusionScreen::-webkit-scrollbar {
-    display: none;
+#quizScreen button:hover,
+#conclusionScreen button:hover,
+#thanksScreen button:hover {
+    background: #792027;
+    transform: translateY(-3px);
+}
+
+#quizResult {
+    color: #e8c47b;
+    font-size: 23px;
+    margin: 25px;
+}
+
+.final-message {
+    color: #c99b50 !important;
+    letter-spacing: 5px;
+    margin-top: 45px !important;
 }
